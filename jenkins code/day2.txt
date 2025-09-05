@@ -1,0 +1,57 @@
+
+
+
+pipeline{
+    agent any
+    
+    stages{
+        
+        stage('school'){
+          
+          steps{
+              echo 'styding lkg'
+              sh 'docker images'
+          }
+            
+        }
+        
+            stage('puc'){
+          
+          steps{
+              echo 'styding 12th'
+              sh 'docker ps -a'
+          }
+            
+        }
+        
+         stage('dockerbuilding'){
+          
+          steps{
+              
+              echo 'plsay with kuberntes'
+              sh 'minikube start'
+          
+              
+          }
+            
+        }
+        
+         stage('kubenetesbuilding'){
+          
+          steps{
+              
+              echo 'plsay with kuberntes'
+              sh 'kubectl get pods'
+          
+              
+          }
+            
+        }
+        
+        
+        
+    }
+    
+}
+    
+   

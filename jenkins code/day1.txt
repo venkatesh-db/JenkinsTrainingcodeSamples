@@ -1,0 +1,26 @@
+
+
+
+
+
+
+pipeline
+{
+    agent any 
+    
+    stages{
+        
+        stage ('checkout'){
+            
+            steps{
+            
+                echo 'clong project'
+                git branch: 'main',url:'https://github.com/venkatesh-db/UST_PlayWright_Delivery.git'
+            
+                
+            }
+        }
+        
+    }
+    
+   

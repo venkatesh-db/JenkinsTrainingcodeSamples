@@ -1,0 +1,28 @@
+
+
+
+pipeline 
+{
+    agent any 
+    stages{
+        stage('testing in parralle') {
+        parallel {
+               stage('unit tetsing'){
+                   steps{
+                       echo "unit tetsing"
+                   }
+               }
+               stage('integratuon testing'){
+                    steps{
+                       echo "integratuon testing"
+                   }
+               }
+              stage('ui tests') {
+                    steps{
+                       echo "ui tests"
+                   }
+              }
+        }
+        }
+    }
+}

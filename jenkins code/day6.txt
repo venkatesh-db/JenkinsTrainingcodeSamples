@@ -1,0 +1,36 @@
+
+
+
+
+
+pipeline {
+  agent any
+  stages {
+    stage('Build Matrix') {
+      matrix {
+        axes {
+          axis {
+            name 'GO_VERSION'
+            values '1.20', '1.21'
+          }
+        }
+        agent { label 'macos' }
+        stages {
+          stage('Checkout') {
+            steps { echo "Checking out repo for Go ${GO_VERSION}" }
+          }
+          stage('Build & Test') {
+            steps {
+              script {
+                parallel(
+                  "Build": { sh "echo Building with Go ${GO_VERSION}" },
+                  "Test":  { sh "echo Testing with Go ${GO_VERSION}" }
+                )
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,39 @@
+
+
+
+
+
+pipeline 
+{
+    agent any 
+    
+    stages{
+        
+        stage('parallel build') {
+            
+        
+        parallel {
+    
+               stage('build job1'){
+                   steps{
+                       echo "running job1"
+                       
+                   }
+               }
+               stage('build job2'){
+                    steps{
+                       echo "running job2"
+                       
+                   }
+               }
+              stage('build job3') {
+                    steps{
+                       echo "running job3"
+                       
+                   }
+              }
+        }
+        
+        }
+    }
+}

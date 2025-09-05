@@ -1,0 +1,51 @@
+
+
+
+
+
+pipeline
+{
+    agent none
+    stages 
+    {
+        stage('parallel build on agents'){
+            parallel {
+                
+                
+                  stage ('build on mac')
+                {
+                    agent{ label 'mac'}
+                    
+                    steps 
+                    {
+                        echo "running on mac"
+                    }
+                }
+                
+                
+                
+                stage ('build on linux')
+                {
+                    agent{ label 'linux-agent'}
+                    
+                    steps 
+                    {
+                        echo "running on linux"
+                    }
+                }
+                
+                stage('build on windows'){
+                    
+                    agent{ label 'windows-agent'}
+                    
+                      steps 
+                    {
+                        echo "running on windows"
+                    }
+                    
+                }
+            }
+        }
+    }
+    
+}

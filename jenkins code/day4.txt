@@ -1,0 +1,35 @@
+
+
+
+
+
+
+
+pipeline
+{
+    agent any 
+    stages
+    {
+        stage ('build')
+        {
+            steps {
+            echo "running build"
+            sh 'sleep 3'
+            echo "running build end "
+            }
+        }
+        
+         stage ('mointoring')
+        {
+            steps{
+                echo "exportoing metrics"
+                writeFile  file:'build_metrics.txt', text:"build_duration_seconds 3"
+                archiveArtifacts artifacts:'build_metrics.txt'
+            }
+            
+        }
+        
+    }
+}
+
+

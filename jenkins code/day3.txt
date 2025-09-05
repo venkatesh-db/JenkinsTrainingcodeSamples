@@ -1,0 +1,21 @@
+
+
+
+
+pipeline {
+    agent {
+        docker {
+            image 'golang:1.21'
+            args '-v /host_mnt/private/tmp:/tmp'  // <-- absolute path
+        }
+    }
+    stages {
+        stage('Build') {
+            steps {
+                sh 'go version'
+            }
+        }
+    }
+}
+
+

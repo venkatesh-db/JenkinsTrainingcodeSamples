@@ -1,0 +1,23 @@
+
+
+
+pipeline {
+    agent any
+    stages {
+        stage('Clone Python Lib') {
+            steps {
+                git url: 'https://github.com/venkatesh-db/jenkins-shared-python.git', branch: 'main'
+            }
+        }
+        stage('Greet') {
+            steps {
+                sh 'python3 scripts/greet.py Venkatesh'
+            }
+        }
+        stage('Math') {
+            steps {
+                sh 'python3 scripts/math_utils.py 5 7'
+            }
+        }
+    }
+}
